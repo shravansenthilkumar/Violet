@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Title</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="script.js" defer></script>
+    <!--
+      Google AdSense (uncomment after your site is approved in Google AdSense
+      and replace ca-pub-XXXXXXXXXXXXXXXX with your real Publisher ID):
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+      crossorigin="anonymous"
+    ></script>
+    -->
+  </head>
+  <body>
+    <header class="store-navbar" aria-label="Store navigation">
+      <a class="delivery-link" href="#delivery">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg>
+        <span class="delivery-copy" style="font-weight: 700; color: #000;"><strong style="font-weight: 700; color: #000;">Delivery Address</strong></span>
+      </a>
+      <span class="store-navbar-spacer"></span>
+      <a class="cart-link" href="#cart" aria-label="Shopping cart, 0 items">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11h10.9l2-7H6"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>
+      </a>
+      <button class="login-button" type="button">Login
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="9" r="3"/><path d="M6.5 19a6 6 0 0 1 11 0"/></svg>
+      </button>
+    </header>
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link active" href="hospitals.html" aria-current="page" style="font-weight: 700; text-decoration: underline; text-underline-offset: 6px;">Hospital and Clinics</a>
+      <a class="nav-link" href="#services">Doctors</a>
+      <a class="nav-link" href="#contact">Appointments</a>
+      <a class="nav-link" href="#about">Medicines</a>
+      <a class="nav-link" href="#services">Services</a>
+    </nav>
+
+    <main class="hotel-page hotel-page--with-ads">
+      <aside class="filters">
+        <label class="search-box"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg><input type="text" placeholder="Search for locality / hotel"></label>
+        <div class="filter-title">For You</div>
+        <label class="check-row"><input type="checkbox"> Early Bird Deals</label>
+        <label class="check-row"><input type="checkbox"> 5 Star <span class="count">(155)</span></label>
+        <label class="check-row"><input type="checkbox"> Self Check-In Available <span class="count">(338)</span></label>
+        <label class="check-row"><input type="checkbox"> Jacuzzi/Bathtub <span class="count">(190)</span></label>
+        <label class="check-row"><input type="checkbox"> Beachfront Properties <span class="count">(170)</span></label>
+        <div class="show-more">Show 11 more</div><hr>
+        <div class="filter-title">Price Per Night</div>
+        <label class="check-row"><input type="checkbox"> ₹ 0 - ₹ 2000 <span class="count">(208)</span></label>
+        <label class="check-row"><input type="checkbox"> ₹ 2000 - ₹ 4000 <span class="count">(635)</span></label>
+        <label class="check-row"><input type="checkbox"> ₹ 4000 - ₹ 7500 <span class="count">(731)</span></label>
+        <label class="check-row"><input type="checkbox"> ₹ 7500 - ₹ 13500 <span class="count">(325)</span></label>
+        <label class="check-row"><input type="checkbox"> ₹ 13500 - ₹ 25000 <span class="count">(218)</span></label>
+        <label class="check-row"><input type="checkbox"> ₹ 25000+ <span class="count">(228)</span></label>
+        <div class="filter-title">Your Budget</div>
+        <div class="price-inputs"><input placeholder="Min"><span>to</span><input placeholder="Max"><button>→</button></div><hr>
+        <div class="filter-title">Star Category</div>
+        <label class="check-row"><input type="checkbox"> 3 Star <span class="count">(622)</span></label>
+        <label class="check-row"><input type="checkbox"> 4 Star <span class="count">(319)</span></label>
+        <label class="check-row"><input type="checkbox"> 5 Star <span class="count">(155)</span></label><hr>
+        <div class="filter-title">User Rating</div>
+        <label class="check-row"><input type="checkbox"> Good: 3+</label>
+      </aside>
+
+
+
+      <div style="min-width: 0; width: 100%;">
+        <div aria-label="Healthcare categories" style="display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px;">
+          <a href="Hospitals.html" class="health-category active" aria-pressed="true" style="padding: 6px 12px; border: 1px solid #4338ca; border-radius: 999px; background: #4338ca; color: #fff; text-decoration: none; font-size: 0.875rem;" onclick="for (const link of this.parentElement.querySelectorAll('.health-category')) { link.classList.remove('active'); link.setAttribute('aria-pressed', 'false'); link.style.background = '#fff'; link.style.color = '#1d2b24'; link.style.borderColor = '#dce3dd'; } this.classList.add('active'); this.setAttribute('aria-pressed', 'true'); this.style.background = '#4338ca'; this.style.color = '#fff'; this.style.borderColor = '#4338ca';">Hospitals</a>
+          <a href="doctors.html" class="health-category" aria-pressed="false" style="padding: 6px 12px; border: 1px solid #dce3dd; border-radius: 999px; background: #fff; color: #1d2b24; text-decoration: none; font-size: 0.875rem;" onclick="for (const link of this.parentElement.querySelectorAll('.health-category')) { link.classList.remove('active'); link.setAttribute('aria-pressed', 'false'); link.style.background = '#fff'; link.style.color = '#1d2b24'; link.style.borderColor = '#dce3dd'; } this.classList.add('active'); this.setAttribute('aria-pressed', 'true'); this.style.background = '#4338ca'; this.style.color = '#fff'; this.style.borderColor = '#4338ca';">Doctors</a>
+          <a href="appointment.html" class="health-category" aria-pressed="false" style="padding: 6px 12px; border: 1px solid #dce3dd; border-radius: 999px; background: #fff; color: #1d2b24; text-decoration: none; font-size: 0.875rem;" onclick="for (const link of this.parentElement.querySelectorAll('.health-category')) { link.classList.remove('active'); link.setAttribute('aria-pressed', 'false'); link.style.background = '#fff'; link.style.color = '#1d2b24'; link.style.borderColor = '#dce3dd'; } this.classList.add('active'); this.setAttribute('aria-pressed', 'true'); this.style.background = '#4338ca'; this.style.color = '#fff'; this.style.borderColor = '#4338ca';">Appointments</a>
+          <a href="#medicines" class="health-category" aria-pressed="false" style="padding: 6px 12px; border: 1px solid #dce3dd; border-radius: 999px; background: #fff; color: #1d2b24; text-decoration: none; font-size: 0.875rem;" onclick="for (const link of this.parentElement.querySelectorAll('.health-category')) { link.classList.remove('active'); link.setAttribute('aria-pressed', 'false'); link.style.background = '#fff'; link.style.color = '#1d2b24'; link.style.borderColor = '#dce3dd'; } this.classList.add('active'); this.setAttribute('aria-pressed', 'true'); this.style.background = '#4338ca'; this.style.color = '#fff'; this.style.borderColor = '#4338ca';">Medicines</a>
+          <a href="#services" class="health-category" aria-pressed="false" style="padding: 6px 12px; border: 1px solid #dce3dd; border-radius: 999px; background: #fff; color: #1d2b24; text-decoration: none; font-size: 0.875rem;" onclick="for (const link of this.parentElement.querySelectorAll('.health-category')) { link.classList.remove('active'); link.setAttribute('aria-pressed', 'false'); link.style.background = '#fff'; link.style.color = '#1d2b24'; link.style.borderColor = '#dce3dd'; } this.classList.add('active'); this.setAttribute('aria-pressed', 'true'); this.style.background = '#4338ca'; this.style.color = '#fff'; this.style.borderColor = '#4338ca';">Health services</a>
+        </div>
+
+        <form role="search" style="display: flex; align-items: center; width: 100%; margin: 0 0 16px;">
+          <label for="hospital-search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Search hospitals</label>
+          <input id="hospital-search" type="search" placeholder="Search hospitals, clinics or services" style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; border: 1px solid #dce3dd; border-right: 0; border-radius: 8px 0 0 8px; padding: 0 14px; font-size: 0.875rem; outline: none;" />
+          <button type="submit" style="height: 44px; border: 1px solid #4338ca; border-radius: 0 8px 8px 0; background: #4338ca; color: #fff; padding: 0 18px; font-size: 0.875rem; font-weight: 700; cursor: pointer;">Search</button>
+        </form>
+
+        <h2 style="margin: 0 0 16px; color: #111827; font-size: 1.25rem;">Hospitals near you</h2>
+
+        <section style="display: flex; flex-direction: column; gap: 20px; width: 100%; padding: 0;">
+          <article style="display: grid; grid-template-columns: minmax(220px, 38%) minmax(0, 62%); align-items: stretch; min-height: 180px; width: 100%; overflow: hidden; border: 1px solid #edf0ed; border-radius: 14px; background: #fff;">
+            <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Hospital entrance" style="display: block; width: 100%; height: 100%; min-height: 180px; object-fit: cover; object-position: center; filter: saturate(0.35) brightness(1.18);" />
+            <div style="display: flex; flex-direction: column; justify-content: center; padding: 20px 24px; text-align: right;">
+              <h4 style="margin: 0 0 4px; color: #111827; font-size: 1.55rem; line-height: 1.2;">The salt lake hospital</h4>
+              <p style="margin: 0 0 18px; color: #374151; font-size: 0.82rem;">Chennai, India</p>
+              <p style="margin: 0 0 12px; color: #374151; font-size: 0.82rem;">Open up to 7:00am to 8:00pm</p>
+              <div style="display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap;">
+                <a href="tel:+919700496930" style="display: inline-block; padding: 11px 20px; border-radius: 3px; background: #e8eaff; color: #4338ca; text-decoration: none; font-size: 0.82rem; font-weight: 700;">91+ 9700496930</a>
+                <a href="#appointments" style="display: inline-block; padding: 11px 18px; border-radius: 3px; background: #4338ca; color: #fff; text-decoration: none; font-size: 0.82rem; font-weight: 700;">Book Appointment now</a>
+              </div>
+            </div>
+          </article>
+
+          <article style="display: grid; grid-template-columns: minmax(220px, 38%) minmax(0, 62%); align-items: stretch; min-height: 180px; width: 100%; overflow: hidden; border: 1px solid #edf0ed; border-radius: 14px; background: #fff;">
+            <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Hospital entrance" style="display: block; width: 100%; height: 100%; min-height: 180px; object-fit: cover; object-position: center; filter: saturate(0.35) brightness(1.18);" />
+            <div style="display: flex; flex-direction: column; justify-content: center; padding: 20px 24px; text-align: right;">
+              <h4 style="margin: 0 0 4px; color: #111827; font-size: 1.55rem; line-height: 1.2;">The salt lake hospital</h4>
+              <p style="margin: 0 0 18px; color: #374151; font-size: 0.82rem;">Chennai, India</p>
+              <p style="margin: 0 0 12px; color: #374151; font-size: 0.82rem;">Open up to 7:00am to 8:00pm</p>
+              <div style="display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap;">
+                <a href="tel:+919700496930" style="display: inline-block; padding: 11px 20px; border-radius: 3px; background: #e8eaff; color: #4338ca; text-decoration: none; font-size: 0.82rem; font-weight: 700;">91+ 9700496930</a>
+                <a href="#appointments" style="display: inline-block; padding: 11px 18px; border-radius: 3px; background: #4338ca; color: #fff; text-decoration: none; font-size: 0.82rem; font-weight: 700;">Book Appointment now</a>
+              </div>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <aside class="ads-sidebar" aria-label="Sponsored advertisements">
+        <div class="ad-slot ad-slot--google" aria-label="Google Ads placement">
+          <span class="ad-label">Google Ads</span>
+          <strong>Display Ad Unit</strong>
+          <span>Replace IDs and uncomment to go live</span>
+          <!--
+            Google AdSense Responsive Display Ad Unit
+            1. Replace ca-pub-XXXXXXXXXXXXXXXX with your Publisher ID
+            2. Replace 0000000000 with your Ad Unit Slot ID
+            3. Remove the placeholder text above and uncomment below:
+          <ins
+            class="adsbygoogle"
+            style="display: block; width: 100%;"
+            data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+            data-ad-slot="0000000000"
+            data-ad-format="auto"
+            data-full-width-responsive="true"
+          ></ins>
+          <script>
+            (adsbygoogle = window.adsbygoogle || []).push({});
+          </script>
+          -->
+        </div>
+      </aside>
+    </main>
+
+  </body>
+</html>

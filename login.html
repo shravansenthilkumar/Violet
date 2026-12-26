@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <a class="login-back-link" href="index.html">← Back to Home</a>
+    <h1 id="auth-title">Welcome back</h1>
+    <p id="auth-subtitle" class="subtitle">Sign in to continue to your account</p>
+
+    <div id="auth-message" class="auth-message" role="alert" hidden></div>
+
+    <form id="auth-form" action="#" method="post" novalidate>
+      <div id="name-field" hidden>
+        <label for="full-name">Full name</label>
+        <input id="full-name" name="full-name" type="text" placeholder="Your full name" autocomplete="name">
+      </div>
+
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" minlength="6" required>
+
+      <div id="login-options" class="options">
+        <label class="remember" for="remember">
+          <input id="remember" name="remember" type="checkbox">
+          Remember me
+        </label>
+        <a id="forgot-password-link" href="#">Forgot password?</a>
+      </div>
+
+      <button id="auth-submit" type="submit">Sign in</button>
+    </form>
+
+    <p class="signup">
+      <span id="auth-toggle-text">Don't have an account?</span>
+      <a id="auth-toggle-link" href="#signup">Sign up</a>
+    </p>
+  </main>
+</body>
+</html>
