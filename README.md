@@ -11,3 +11,5 @@ Notice!!!
 
 This website is under development, This is sample view of the website not the real functional website.
 Real website will publish in 12th of june
+
+<img width="1219" height="695" alt="Screenshot 2026-12-26 at 11 51 10 AM" src="https://github.com/user-attachments/assets/26a3b814-8484-40d3-80eb-d8400a7fe0e5" />
