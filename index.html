@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Title</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="script.js" defer></script>
+    <!--
+      Google AdSense (uncomment after your site is approved in Google AdSense
+      and replace ca-pub-XXXXXXXXXXXXXXXX with your real Publisher ID):
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+      crossorigin="anonymous"
+    ></script>
+    -->
+  </head>
+  <body class="home-page">
+    <header class="store-navbar" aria-label="Store navigation">
+      <a class="delivery-link" href="#delivery">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg>
+        <span class="delivery-copy" style="font-weight: 700; color: #000;"><strong style="font-weight: 700; color: #000;">Chennai india, 600100</strong></span>
+      </a>
+      <span class="store-navbar-spacer"></span>
+      <a class="cart-link" href="#cart" aria-label="Shopping cart, 0 items">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11h10.9l2-7H6"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>
+      </a>
+      <button class="login-button" type="button">Login
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="9" r="3"/><path d="M6.5 19a6 6 0 0 1 11 0"/></svg>
+      </button>
+    </header>
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="nav-link active" href="index.html" aria-current="page" style="font-weight: 700; text-decoration: underline; text-underline-offset: 6px;">Home</a>
+      <a class="nav-link" href="hospitals.html">Hospitals and Clinics</a>
+      <a class="nav-link" href="#services">Doctors</a>
+      <a class="nav-link" href="#contact">Appointments</a>
+      <a class="nav-link" href="#about">Medicines</a>
+      <a class="nav-link" href="#services">Services</a>
+    </nav>
+
+    <section class="hero-banner" aria-labelledby="hero-title" style="position: relative; isolation: isolate; padding: 78px 24px; text-align: center; background: #f3f5f2; color: #1d2b24;">
+      <div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; overflow: hidden;">
+        <video autoplay muted loop playsinline style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+          <source src="videos.mp4" type="video/mp4" />
+        </video>
+        <div style="position: absolute; inset: 0; background: rgba(243, 245, 242, 0.72);"></div>
+      </div>
+      <div style="position: relative; z-index: 1;">
+      <p style="margin: 0 0 22px; font-size: 1.5rem; font-weight: 700;">Discover more Hospitals and Clinics near you.</p>
+      <div class="hero-search-wrap">
+        <form id="hero-search-form" role="search" action="#search" method="get" style="display: flex; width: 100%; margin: 0;">
+          <label for="site-search" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">Search Hospitals and Clinics</label>
+          <input
+            id="site-search"
+            name="q"
+            type="search"
+            placeholder="Search Hospitals and Clinics"
+            autocomplete="off"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="hero-search-results"
+            style="flex: 1; min-width: 0; padding: 14px 16px; border: 1px solid #aeb8b1; border-right: 0; border-radius: 8px 0 0 8px; font: inherit; background: #fff;"
+          />
+          <button type="submit" style="padding: 14px 20px; border: 0; border-radius: 0 8px 8px 0; background: #4338ca; color: #fff; font: inherit; font-weight: 700; cursor: pointer;">Search</button>
+        </form>
+        <ul id="hero-search-results" class="hero-search-results" role="listbox" hidden></ul>
+      </div>
+      <div id="hero-search-status" class="hero-search-status" aria-live="polite" hidden>
+        <span id="hero-search-count"></span>
+        <button id="hero-search-clear" class="hero-search-clear" type="button">Clear</button>
+      </div>
+      </div>
+    </section>
+
+    <div class="home-layout-with-ads">
+      <div class="home-main-col">
+        <section aria-labelledby="categories-title" style="max-width: 1100px; margin: 0 auto; padding: 40px 24px;">
+      <h3 id="categories-title" style="margin: 0 0 24px; color: #1d2b24; text-align: center;">Explore Healthcare Categories</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px;">
+        <a class="category-link" href="#hospitals" style="display: block; padding: 24px 16px; border: 1px solid #dce3dd; border-radius: 12px; background: #fff; color: #1d2b24; text-align: center; text-decoration: none; font-weight: 700; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;" onmouseenter="this.style.background='#4338ca'; this.style.color='#fff'; this.style.borderColor='#4338ca'; this.style.transform='translateY(-3px)'" onmouseleave="this.style.background='#fff'; this.style.color='#1d2b24'; this.style.borderColor='#dce3dd'; this.style.transform='translateY(0)'">Respiratory</a>
+        <a class="category-link" href="#doctors" style="display: block; padding: 24px 16px; border: 1px solid #dce3dd; border-radius: 12px; background: #fff; color: #1d2b24; text-align: center; text-decoration: none; font-weight: 700; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;" onmouseenter="this.style.background='#4338ca'; this.style.color='#fff'; this.style.borderColor='#4338ca'; this.style.transform='translateY(-3px)'" onmouseleave="this.style.background='#fff'; this.style.color='#1d2b24'; this.style.borderColor='#dce3dd'; this.style.transform='translateY(0)'">Find a Doctor</a>
+        <a class="category-link" href="#appointments" style="display: block; padding: 24px 16px; border: 1px solid #dce3dd; border-radius: 12px; background: #fff; color: #1d2b24; text-align: center; text-decoration: none; font-weight: 700; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;" onmouseenter="this.style.background='#4338ca'; this.style.color='#fff'; this.style.borderColor='#4338ca'; this.style.transform='translateY(-3px)'" onmouseleave="this.style.background='#fff'; this.style.color='#1d2b24'; this.style.borderColor='#dce3dd'; this.style.transform='translateY(0)'">Appointments</a>
+        <a class="category-link" href="#medicines" style="display: block; padding: 24px 16px; border: 1px solid #dce3dd; border-radius: 12px; background: #fff; color: #1d2b24; text-align: center; text-decoration: none; font-weight: 700; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;" onmouseenter="this.style.background='#4338ca'; this.style.color='#fff'; this.style.borderColor='#4338ca'; this.style.transform='translateY(-3px)'" onmouseleave="this.style.background='#fff'; this.style.color='#1d2b24'; this.style.borderColor='#dce3dd'; this.style.transform='translateY(0)'">Medicines</a>
+        <a class="category-link" href="#services" style="display: block; padding: 24px 16px; border: 1px solid #dce3dd; border-radius: 12px; background: #fff; color: #1d2b24; text-align: center; text-decoration: none; font-weight: 700; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;" onmouseenter="this.style.background='#4338ca'; this.style.color='#fff'; this.style.borderColor='#4338ca'; this.style.transform='translateY(-3px)'" onmouseleave="this.style.background='#fff'; this.style.color='#1d2b24'; this.style.borderColor='#dce3dd'; this.style.transform='translateY(0)'">Health Services</a>
+        <a class="category-link" href="#doctors" style="display: block; padding: 24px 16px; border: 1px solid #dce3dd; border-radius: 12px; background: #fff; color: #1d2b24; text-align: center; text-decoration: none; font-weight: 700; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;" onmouseenter="this.style.background='#4338ca'; this.style.color='#fff'; this.style.borderColor='#4338ca'; this.style.transform='translateY(-3px)'" onmouseleave="this.style.background='#fff'; this.style.color='#1d2b24'; this.style.borderColor='#dce3dd'; this.style.transform='translateY(0)'">Find a Doctor</a>
+        <a class="category-link" href="#appointments" style="display: block; padding: 24px 16px; border: 1px solid #dce3dd; border-radius: 12px; background: #fff; color: #1d2b24; text-align: center; text-decoration: none; font-weight: 700; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;" onmouseenter="this.style.background='#4338ca'; this.style.color='#fff'; this.style.borderColor='#4338ca'; this.style.transform='translateY(-3px)'" onmouseleave="this.style.background='#fff'; this.style.color='#1d2b24'; this.style.borderColor='#dce3dd'; this.style.transform='translateY(0)'">Appointments</a>
+        <a class="category-link" href="#medicines" style="display: block; padding: 24px 16px; border: 1px solid #dce3dd; border-radius: 12px; background: #fff; color: #1d2b24; text-align: center; text-decoration: none; font-weight: 700; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;" onmouseenter="this.style.background='#4338ca'; this.style.color='#fff'; this.style.borderColor='#4338ca'; this.style.transform='translateY(-3px)'" onmouseleave="this.style.background='#fff'; this.style.color='#1d2b24'; this.style.borderColor='#dce3dd'; this.style.transform='translateY(0)'">Medicines</a>
+        <a class="category-link" href="#services" style="display: block; padding: 24px 16px; border: 1px solid #dce3dd; border-radius: 12px; background: #fff; color: #1d2b24; text-align: center; text-decoration: none; font-weight: 700; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;" onmouseenter="this.style.background='#4338ca'; this.style.color='#fff'; this.style.borderColor='#4338ca'; this.style.transform='translateY(-3px)'" onmouseleave="this.style.background='#fff'; this.style.color='#1d2b24'; this.style.borderColor='#dce3dd'; this.style.transform='translateY(0)'">Health Services</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="gallery-title" class="gallery-section">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin: 0 0 18px; gap: 16px;">
+        <h3 id="gallery-title" style="margin: 0; color: #1d2b24; text-align: left;">Healthcare Gallery</h3>
+        <a href="#more" style="display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border-radius: 999px; background: #4338ca; color: #fff; text-decoration: none; font-weight: 700; font-size: 0.95rem;">View more</a>
+      </div>
+
+      <div aria-label="Healthcare categories" style="display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px;">
+        <a href="#hospitals" class="health-category active" aria-pressed="true" style="padding: 6px 12px; border: 1px solid #4338ca; border-radius: 999px; background: #4338ca; color: #fff; text-decoration: none; font-size: 0.875rem;" onclick="for (const link of this.parentElement.querySelectorAll('.health-category')) { link.classList.remove('active'); link.setAttribute('aria-pressed', 'false'); link.style.background = '#fff'; link.style.color = '#1d2b24'; link.style.borderColor = '#dce3dd'; } this.classList.add('active'); this.setAttribute('aria-pressed', 'true'); this.style.background = '#4338ca'; this.style.color = '#fff'; this.style.borderColor = '#4338ca';">Hospitals</a>
+        <a href="#doctors" class="health-category" aria-pressed="false" style="padding: 6px 12px; border: 1px solid #dce3dd; border-radius: 999px; background: #fff; color: #1d2b24; text-decoration: none; font-size: 0.875rem;" onclick="for (const link of this.parentElement.querySelectorAll('.health-category')) { link.classList.remove('active'); link.setAttribute('aria-pressed', 'false'); link.style.background = '#fff'; link.style.color = '#1d2b24'; link.style.borderColor = '#dce3dd'; } this.classList.add('active'); this.setAttribute('aria-pressed', 'true'); this.style.background = '#4338ca'; this.style.color = '#fff'; this.style.borderColor = '#4338ca';">Doctors</a>
+        <a href="#appointments" class="health-category" aria-pressed="false" style="padding: 6px 12px; border: 1px solid #dce3dd; border-radius: 999px; background: #fff; color: #1d2b24; text-decoration: none; font-size: 0.875rem;" onclick="for (const link of this.parentElement.querySelectorAll('.health-category')) { link.classList.remove('active'); link.setAttribute('aria-pressed', 'false'); link.style.background = '#fff'; link.style.color = '#1d2b24'; link.style.borderColor = '#dce3dd'; } this.classList.add('active'); this.setAttribute('aria-pressed', 'true'); this.style.background = '#4338ca'; this.style.color = '#fff'; this.style.borderColor = '#4338ca';">Appointments</a>
+        <a href="#medicines" class="health-category" aria-pressed="false" style="padding: 6px 12px; border: 1px solid #dce3dd; border-radius: 999px; background: #fff; color: #1d2b24; text-decoration: none; font-size: 0.875rem;" onclick="for (const link of this.parentElement.querySelectorAll('.health-category')) { link.classList.remove('active'); link.setAttribute('aria-pressed', 'false'); link.style.background = '#fff'; link.style.color = '#1d2b24'; link.style.borderColor = '#dce3dd'; } this.classList.add('active'); this.setAttribute('aria-pressed', 'true'); this.style.background = '#4338ca'; this.style.color = '#fff'; this.style.borderColor = '#4338ca';">Medicines</a>
+        <a href="#services" class="health-category" aria-pressed="false" style="padding: 6px 12px; border: 1px solid #dce3dd; border-radius: 999px; background: #fff; color: #1d2b24; text-decoration: none; font-size: 0.875rem;" onclick="for (const link of this.parentElement.querySelectorAll('.health-category')) { link.classList.remove('active'); link.setAttribute('aria-pressed', 'false'); link.style.background = '#fff'; link.style.color = '#1d2b24'; link.style.borderColor = '#dce3dd'; } this.classList.add('active'); this.setAttribute('aria-pressed', 'true'); this.style.background = '#4338ca'; this.style.color = '#fff'; this.style.borderColor = '#4338ca';">Health services</a>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin: 0 0 18px; gap: 16px;">
+        <h3 id="hospitals-title" style="margin: 0; color: #1d2b24; text-align: left;">Hospitals</h3>
+      </div>
+
+      <div class="hospital-container">
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=city-general-hospital">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="City General Hospital" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>City General Hospital</strong><span>24/7 Emergency · 2.1 km</span></div>
+          </a>
+        </article>
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=green-valley-clinic">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Green Valley Clinic" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>Green Valley Clinic</strong><span>Outpatient Care · 3.4 km</span></div>
+          </a>
+        </article>
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=sunrise-medical-center">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Sunrise Medical Center" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>Sunrise Medical Center</strong><span>Specialist Care · 4.8 km</span></div>
+          </a>
+        </article>
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=lakeview-childrens-hospital">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Lakeview Children's Hospital" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>Lakeview Children's Hospital</strong><span>Child Care · 6.2 km</span></div>
+          </a>
+        </article>
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=city-general-hospital">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="City General Hospital" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>City General Hospital</strong><span>24/7 Emergency · 2.1 km</span></div>
+          </a>
+        </article>
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=green-valley-clinic">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Green Valley Clinic" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>Green Valley Clinic</strong><span>Outpatient Care · 3.4 km</span></div>
+          </a>
+        </article>
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=sunrise-medical-center">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Sunrise Medical Center" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>Sunrise Medical Center</strong><span>Specialist Care · 4.8 km</span></div>
+          </a>
+        </article>
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=lakeview-childrens-hospital">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Lakeview Children's Hospital" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>Lakeview Children's Hospital</strong><span>Child Care · 6.2 km</span></div>
+          </a>
+        </article>
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=apollo-heart-institute">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Apollo Heart Institute" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>Apollo Heart Institute</strong><span>Cardiology · 3.9 km</span></div>
+          </a>
+        </article>
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=mercy-care-clinic">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Mercy Care Clinic" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>Mercy Care Clinic</strong><span>Family Care · 5.1 km</span></div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="doctors-title" class="doctor-section">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin: 0 0 18px; gap: 16px;">
+        <h3 id="doctors-title" style="margin: 0; color: #1d2b24; text-align: left;">Find Doctors</h3>
+      </div>
+
+      <div class="doctor-container">
+        <article class="gallery-card">
+          <div class="gallery-card-media" aria-hidden="true">Dr</div>
+          <div class="gallery-card-body"><strong>Dr. Ananya Sharma</strong><span>Cardiology · 4.9 ★</span></div>
+        </article>
+        <article class="gallery-card">
+          <div class="gallery-card-media" aria-hidden="true">Dr</div>
+          <div class="gallery-card-body"><strong>Dr. Rahul Mehta</strong><span>General Physician · 4.8 ★</span></div>
+        </article>
+        <article class="gallery-card">
+          <div class="gallery-card-media" aria-hidden="true">Dr</div>
+          <div class="gallery-card-body"><strong>Dr. Priya Nair</strong><span>Pediatrics · 4.7 ★</span></div>
+        </article>
+        <article class="gallery-card">
+          <div class="gallery-card-media" aria-hidden="true">Dr</div>
+          <div class="gallery-card-body"><strong>Dr. Vikram Singh</strong><span>Orthopedics · 4.8 ★</span></div>
+        </article>
+        <article class="gallery-card">
+          <div class="gallery-card-media" aria-hidden="true">Dr</div>
+          <div class="gallery-card-body"><strong>Dr. Ananya Sharma</strong><span>Cardiology · 4.9 ★</span></div>
+        </article>
+        <article class="gallery-card">
+          <div class="gallery-card-media" aria-hidden="true">Dr</div>
+          <div class="gallery-card-body"><strong>Dr. Rahul Mehta</strong><span>General Physician · 4.8 ★</span></div>
+        </article>
+        <article class="gallery-card">
+          <div class="gallery-card-media" aria-hidden="true">Dr</div>
+          <div class="gallery-card-body"><strong>Dr. Priya Nair</strong><span>Pediatrics · 4.7 ★</span></div>
+        </article>
+        <article class="gallery-card">
+          <div class="gallery-card-media" aria-hidden="true">Dr</div>
+          <div class="gallery-card-body"><strong>Dr. Vikram Singh</strong><span>Orthopedics · 4.8 ★</span></div>
+        </article>
+        <article class="gallery-card">
+          <div class="gallery-card-media" aria-hidden="true">Dr</div>
+          <div class="gallery-card-body"><strong>Dr. Meera Iyer</strong><span>Dermatology · 4.9 ★</span></div>
+        </article>
+        <article class="gallery-card">
+          <div class="gallery-card-media" aria-hidden="true">Dr</div>
+          <div class="gallery-card-body"><strong>Dr. Arjun Kapoor</strong><span>Neurology · 4.7 ★</span></div>
+        </article>
+      </div>
+    </section>
+
+
+    <section aria-labelledby="insurance-title" class="insurance-section">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin: 0 0 18px; gap: 16px;">
+        <h3 id="insurance-title" style="margin: 0; color: #1d2b24; text-align: left;">Insurance</h3>
+      </div>
+
+      <div class="hospital-container">
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=city-general-hospital">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="City General Hospital" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>City General Hospital</strong><span>24/7 Emergency · 2.1 km</span></div>
+          </a>
+        </article>
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=green-valley-clinic">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Green Valley Clinic" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>Green Valley Clinic</strong><span>Outpatient Care · 3.4 km</span></div>
+          </a>
+        </article>
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=sunrise-medical-center">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Sunrise Medical Center" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>Sunrise Medical Center</strong><span>Specialist Care · 4.8 km</span></div>
+          </a>
+        </article>
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=lakeview-childrens-hospital">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Lakeview Children's Hospital" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>Lakeview Children's Hospital</strong><span>Child Care · 6.2 km</span></div>
+          </a>
+        </article>
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=city-general-hospital">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="City General Hospital" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>City General Hospital</strong><span>24/7 Emergency · 2.1 km</span></div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+
+    <section aria-labelledby="clinics-title" class="clinics-section">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin: 0 0 18px; gap: 16px;">
+        <h3 id="clinics-title" style="margin: 0; color: #1d2b24; text-align: left;">Clinics</h3>
+      </div>
+
+      <div class="hospital-container">
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=city-general-hospital">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="City General Hospital" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>City General Hospital</strong><span>24/7 Emergency · 2.1 km</span></div>
+          </a>
+        </article>
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=green-valley-clinic">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Green Valley Clinic" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>Green Valley Clinic</strong><span>Outpatient Care · 3.4 km</span></div>
+          </a>
+        </article>
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=sunrise-medical-center">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Sunrise Medical Center" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>Sunrise Medical Center</strong><span>Specialist Care · 4.8 km</span></div>
+          </a>
+        </article>
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=lakeview-childrens-hospital">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Lakeview Children's Hospital" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>Lakeview Children's Hospital</strong><span>Child Care · 6.2 km</span></div>
+          </a>
+        </article>
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=city-general-hospital">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="City General Hospital" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>City General Hospital</strong><span>24/7 Emergency · 2.1 km</span></div>
+          </a>
+        </article>
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=green-valley-clinic">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Green Valley Clinic" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>Green Valley Clinic</strong><span>Outpatient Care · 3.4 km</span></div>
+          </a>
+        </article>
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=sunrise-medical-center">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Sunrise Medical Center" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>Sunrise Medical Center</strong><span>Specialist Care · 4.8 km</span></div>
+          </a>
+        </article>
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=lakeview-childrens-hospital">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Lakeview Children's Hospital" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>Lakeview Children's Hospital</strong><span>Child Care · 6.2 km</span></div>
+          </a>
+        </article>
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=apollo-heart-institute">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Apollo Heart Institute" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>Apollo Heart Institute</strong><span>Cardiology · 3.9 km</span></div>
+          </a>
+        </article>
+        <article class="gallery-card">
+          <a class="gallery-card-link" href="Hospitals.html?hospital=mercy-care-clinic">
+            <div class="gallery-card-media">
+              <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Mercy Care Clinic" loading="lazy" />
+            </div>
+            <div class="gallery-card-body"><strong>Mercy Care Clinic</strong><span>Family Care · 5.1 km</span></div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="recently-viewed-section" aria-labelledby="recently-viewed-heading" hidden>
+      <div class="recently-viewed-header">
+        <div>
+          <h3 id="recently-viewed-heading">Continue the hospital</h3>
+        </div>
+        <button id="recently-viewed-clear" class="hero-search-clear" type="button">Clear</button>
+      </div>
+      <div id="recently-viewed-list" class="recently-viewed-grid"></div>
+    </section>
+      </div>
+
+    <div class="home-ads-rail">
+        <aside class="ads-sidebar" aria-label="Sponsored advertisements">
+        <div class="ad-card ad-card--featured">
+          <span class="ad-label">Ad</span>
+          <h3 class="ad-title">Full Body Health Checkup</h3>
+          <p class="ad-copy">Get up to 30% off preventive lab packages at top clinics near you.</p>
+          <a class="ad-cta" href="appointment.html">Book Now</a>
+        </div>
+
+        <div class="ad-card">
+          <span class="ad-label">Sponsored</span>
+          <h3 class="ad-title">Order Medicines Online</h3>
+          <p class="ad-copy">Fast doorstep delivery from verified pharmacies in your city.</p>
+          <a class="ad-cta" href="#medicines">Shop Medicines</a>
+        </div>
+
+        <div class="ad-slot ad-slot--google" aria-label="Google Ads placement">
+          <span class="ad-label">Google Ads</span>
+          <strong>Display Ad Unit</strong>
+          <span>Replace IDs and uncomment to go live</span>
+          <!--
+            Google AdSense Responsive Display Ad Unit
+            1. Replace ca-pub-XXXXXXXXXXXXXXXX with your Publisher ID
+            2. Replace 0000000000 with your Ad Unit Slot ID
+            3. Remove the placeholder text above and uncomment below:
+          <ins
+            class="adsbygoogle"
+            style="display: block; width: 100%;"
+            data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+            data-ad-slot="0000000000"
+            data-ad-format="auto"
+            data-full-width-responsive="true"
+          ></ins>
+          <script>
+            (adsbygoogle = window.adsbygoogle || []).push({});
+          </script>
+          -->
+        </div>
+        </aside>
+      </div>
+    </div>
+  </body>
+</html>
